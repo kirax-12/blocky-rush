@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blocky Rush — a tiny voxel sandbox game</title>
+<meta name="description" content="Blocky Rush: a tiny voxel sandbox in the browser. Explore a blocky island, break and place blocks, build whatever you like. Built with Three.js and vanilla JS by Remike Dev.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="title-card">
+    <p class="kicker">REMIKE DEV · BROWSER MINIGAME</p>
+    <h1>Blocky <span class="hl">Rush</span></h1>
+    <p class="tagline">One little island. Break it, build it, make it yours.</p>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="game-card" aria-label="Blocky Rush game">
+    <div class="hud">
+      <div class="chip chip-yellow"><span class="chip-label">BLOCKS</span><span class="chip-value" id="blockCount">0</span></div>
+      <div class="chip chip-blue"><span class="chip-label">HOLDING</span><span class="chip-value" id="blockName">Grass</span></div>
+      <div class="chip chip-green"><span class="chip-label">MODE</span><span class="chip-value">Sandbox</span></div>
+      <button class="btn btn-small" id="resetBtn" type="button">New island</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div id="scene"></div>
+
+      <div class="crosshair hidden" id="crosshair" aria-hidden="true"></div>
+
+      <div class="hotbar" id="hotbar">
+        <div class="slot selected" data-slot="0"><span class="swatch" style="background:#5fae43"></span><span class="slot-name">Grass</span><span class="slot-key">1</span></div>
+        <div class="slot" data-slot="1"><span class="swatch" style="background:#8a5f3c"></span><span class="slot-name">Dirt</span><span class="slot-key">2</span></div>
+        <div class="slot" data-slot="2"><span class="swatch" style="background:#8d8d93"></span><span class="slot-name">Stone</span><span class="slot-key">3</span></div>
+        <div class="slot" data-slot="3"><span class="swatch" style="background:#6e5233"></span><span class="slot-name">Wood</span><span class="slot-key">4</span></div>
+        <div class="slot" data-slot="4"><span class="swatch" style="background:#3f7d33"></span><span class="slot-name">Leaves</span><span class="slot-key">5</span></div>
+      </div>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay-box">
+          <h2 id="overlayTitle">BLOCKY RUSH</h2>
+          <p id="overlayText">Click to grab the mouse and step onto the island. Walk with <strong>W A S D</strong>, jump with <strong>Space</strong>, break blocks with <strong>left click</strong>, place them back with <strong>right click</strong>. Keys <strong>1–5</strong> pick what you are holding. <strong>Esc</strong> lets go of the mouse.</p>
+          <button class="btn btn-big" id="playBtn" type="button">Click to play</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">Needs a keyboard and mouse. Move: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · Jump: <kbd>Space</kbd> · Break: <kbd>Left click</kbd> · Place: <kbd>Right click</kbd> · Pick a block: <kbd>1</kbd>–<kbd>5</kbd> or scroll.</p>
+  </section>
+
+  <aside class="side">
+    <div class="panel panel-howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Click to play</strong> — the game grabs your mouse so you can look around. <kbd>Esc</kbd> releases it.</li>
+        <li><strong>Explore</strong> — wander the island with WASD and Space. It is small, hilly, and has a few trees.</li>
+        <li><strong>Break blocks</strong> — aim at a block and left-click. Dig a cave, flatten a hill, go wild.</li>
+        <li><strong>Place blocks</strong> — right-click to set the block you are holding against the face you are aiming at.</li>
+        <li><strong>Build something</strong> — a hut, a tower, a giant letter. There is no goal but yours. Fell off? You respawn on the island.</li>
+      </ol>
+      <p class="medal-title">TIP:</p>
+      <p class="tip">The outlined block is the one you are aiming at. Scroll the mouse wheel to cycle through your blocks without letting go of the mouse.</p>
+    </div>
+
+    <div class="panel panel-palette">
+      <h2>Block palette</h2>
+      <ul class="palette-table">
+        <li><span class="pal-left"><span class="swatch" style="background:#5fae43"></span>Grass</span><b>key 1</b></li>
+        <li><span class="pal-left"><span class="swatch" style="background:#8a5f3c"></span>Dirt</span><b>key 2</b></li>
+        <li><span class="pal-left"><span class="swatch" style="background:#8d8d93"></span>Stone</span><b>key 3</b></li>
+        <li><span class="pal-left"><span class="swatch" style="background:#6e5233"></span>Wood</span><b>key 4</b></li>
+        <li><span class="pal-left"><span class="swatch" style="background:#3f7d33"></span>Leaves</span><b>key 5</b></li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <p>Built by <strong>Remike Dev</strong> · Three.js + Vanilla JS · One island, zero rules.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

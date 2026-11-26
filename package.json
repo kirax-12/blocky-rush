@@ -1,0 +1,1 @@
+{"description":"A tiny voxel sandbox in the browser — explore a blocky island, break and place blocks, build whatever you like. Three.js + vanilla JS, no build step.","name":"blocky-rush","private":true,"scripts":{"start":"python3 -m http.server 8080"},"version":"1.0.0"}
